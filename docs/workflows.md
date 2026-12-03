@@ -142,7 +142,7 @@ Details are in the
 
 ## Package essentials
 
-`[workflow] name` identifies the workflow; `requires = ["httk-workflow>=2.2.0"]`
+`[workflow] name` identifies the workflow; `requires = ["httk-workflow>=2.1.5"]`
 declares minimum distribution versions, recorded at installation and checked
 by the claiming manager (and by `httk workflow show`), so a runner needs no
 import guard — an unmet manager simply leaves the job for another one. `[workflow.runner]`
