@@ -41,6 +41,16 @@ single-row selection, and paging. Strong and weak relationships are reached
 through `variable.links.<name>`. `bulk_ingest(workers=N)` is the faster path for building a
 large store; use ordinary `save()` for a small increment.
 
+Every entry record can also be curated without declaring anything: the
+standard weak links `references`, `notes`, `tags` and `external` attach a
+`ReferenceRecord`, `Note`, `Tag` or `ExternalDatabaseEntry`
+(`httk.core.curation`) with `store.link(...)`, and are served as OPTIMADE
+relationships. Import records (`httk.core.ImportRecord` and its typed
+structure variants) keep where an entry came from and how it was read. Stores
+trust what they are given: a record class's `__httk_validate__` runs only when
+asked, with `validate_records=True` on the store or `validate=True` on a call.
+See [connecting entries](https://docs.httk.org/httk-store/dev/main/connecting_entries.html).
+
 MongoDB uses the same model and store surface when MongoDB is already the
 operational data service:
 
@@ -93,7 +103,7 @@ from *httk₂* data.
 
 ## Read next
 
-- [Data management](https://docs.httk.org/httk-store/dev/main/data.html), [database storage](https://docs.httk.org/httk-store/dev/main/db.html), [MongoDB](https://docs.httk.org/httk-store/dev/main/mongo.html), and [federation](https://docs.httk.org/httk-store/dev/main/federation.html).
+- [Data management](https://docs.httk.org/httk-store/dev/main/data.html), [database storage](https://docs.httk.org/httk-store/dev/main/db.html), [connecting entries](https://docs.httk.org/httk-store/dev/main/connecting_entries.html), [MongoDB](https://docs.httk.org/httk-store/dev/main/mongo.html), and [federation](https://docs.httk.org/httk-store/dev/main/federation.html).
 - [Database details](https://docs.httk.org/httk-store/dev/main/details/db.html) and [MongoDB details](https://docs.httk.org/httk-store/dev/main/details/mongo.html).
 - [OPTIMADE serving](https://docs.httk.org/httk-serve/dev/main/optimade/serving_providers.html) and [core definition details](https://docs.httk.org/httk-core/dev/main/details/property_definitions.html).
 - [Serving an OpenAPI contract](https://docs.httk.org/httk-serve/dev/main/http/openapi.html) turns a JSON schema into an API server (with [details](https://docs.httk.org/httk-serve/dev/main/http/openapi-details.html)).

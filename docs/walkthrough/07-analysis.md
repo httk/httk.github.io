@@ -62,15 +62,18 @@ store = SqliteStore("presentation.sqlite")
 
 search = store.searcher()
 structure = search.variable(UnitcellStructureRecord)
-search.add(structure.species_at_sites.has_any("Ca", "Ti"))
+search.add(structure.normalized_composition.amounts.element.has_any("Ca", "Ti"))
 
 for row in search.results(structure=structure):
-    print(len(row.structure.species_at_sites), "sites")
+    print(row.structure.id, len(row.structure.species_at_sites), "sites")
 ```
 
-`has_any` / `has_only` express set membership on variable-length fields such as
-`species_at_sites`, and two variables of the same class self-join, so "another
-record with the same spacegroup" is expressible directly.
+`has_any` / `has_only` express set membership on variable-length fields and on
+the members of child rows, such as the elements of
+`normalized_composition.amounts` (or the species labels in
+`species_at_sites`, which carry charges such as `"Ca2+"`), and two variables of
+the same class self-join, so "another record with the same spacegroup" is
+expressible directly.
 
 ```{admonition} In httk v1
 :class: note

@@ -143,8 +143,20 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        # Structures may reference the file they were read from, so `files` is served too.
-        assert checked.stdout.split() == ["_httk_records", "files", "structures"], checked
+        # Structures may reference the file they were read from, so `files` is served too,
+        # and every entry record carries the standard curation links (references, notes,
+        # tags and external database entries), whose families are served as well.
+        assert sorted(checked.stdout.split()) == sorted(
+            [
+                "_httk_records",
+                "files",
+                "structures",
+                "references",
+                "_httk_notes",
+                "_httk_tags",
+                "_httk_external_database_entries",
+            ]
+        ), checked
         with (root / "cli.log").open("w+") as log:
             server = subprocess.Popen(
                 [httk, *serve_command[1:-1], str(port)],

@@ -187,7 +187,11 @@ httk serve --no-site results.sqlite --record-class result_record:Result --port 8
 
 Run both in `materials/`, so that `result_record.py` can be imported. `--check`
 tests every endpoint without serving and lists them; without it the server answers the same
-queries as `serve_db.py`. For a public base URL, worker processes,
+queries as `serve_db.py`. Besides `_httk_records`, `structures` and `files`,
+the list includes `references`, `_httk_notes`, `_httk_tags` and
+`_httk_external_database_entries`: every entry can carry these standard
+curation links (see
+[connecting entries](https://docs.httk.org/httk-store/dev/main/connecting_entries.html)). For a public base URL, worker processes,
 Unix sockets, and example `systemd`, Apache and Nginx configurations, see
 [deploying a store as an OPTIMADE service](https://docs.httk.org/httk-serve/dev/main/optimade/deployment.html).
 

@@ -200,11 +200,19 @@ def main() -> None:
                         time.sleep(0.05)
 
                 info = get("/v1/info")["data"]["attributes"]
-                assert sorted(info["entry_types_by_format"]["json"]) == [
-                    "_httk_records",
-                    "_httk_runs",
-                    "structures",
-                ]
+                # Every entry record carries the standard curation links, whose
+                # target families are served as well.
+                assert sorted(info["entry_types_by_format"]["json"]) == sorted(
+                    [
+                        "_httk_records",
+                        "_httk_runs",
+                        "structures",
+                        "references",
+                        "_httk_notes",
+                        "_httk_tags",
+                        "_httk_external_database_entries",
+                    ]
+                ), info["entry_types_by_format"]["json"]
                 assert "_httk_records~revs" in info["available_endpoints"]
 
                 sodium = {

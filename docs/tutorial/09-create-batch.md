@@ -50,14 +50,18 @@ httk job new 'git+https://github.com/httk/workflows-vasp#vasp-relax' --install \
 
 If a charge-bearing file is passed to `--input-from`, the command stops with a
 clear error explaining that POSCAR cannot represent species charges and that
-`structure.without_charges()` is the explicit projection to use.
+`structure.without_charges()` is the explicit projection to use. Each job
+records the name, size and SHA-256 of its structure file, its path only with
+`--source-root DIR` (relative to `DIR`), and `httk collect --into` later stores
+the original file with an import record (see
+[workflow packages](https://docs.httk.org/httk-workflow/dev/main/details/workflow_packages.html)).
 
 The store-driven alternative is useful when page 07 already supplied a
 search result cursor. It keeps the same projection at the job boundary:
 
 ```python
 items = (
-    {"inputs": {"structure": UnitcellStructureView(row.structure).without_charges()}, "tag": row.structure.id[:12]}
+    {"inputs": {"structure": UnitcellStructureView(row.structure).without_charges()}, "tag": row.structure.id}
     for row in results.cursor()
 )
 for job in new_jobs(workspace, "vasp.relax", items, placement="batch"):

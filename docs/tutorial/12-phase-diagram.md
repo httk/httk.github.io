@@ -10,19 +10,19 @@ so CaTiO3 reads `CaO3Ti`) as phase labels:
 from httk.analyse.matsci import PhaseDiagram
 from httk.atomistic import UnitcellStructureView
 from httk.atomistic.storage.records import UnitcellStructureRecord
-from httk.core import DataRecord
+from httk.core import TotalEnergyRecord
 from httk.store import SqliteStore
 
 store = SqliteStore("presentation.sqlite")
 search = store.searcher(only_latest=True)
 structure = search.variable(UnitcellStructureRecord)
-record = search.variable(DataRecord)
+record = search.variable(TotalEnergyRecord)
 search.add(record.links.product_of == structure)
 
 structures, energies = [], []
 for row in search.results(structure=structure, record=record):
     structures.append(row.structure)
-    energies.append(row.record.value)
+    energies.append(row.record.total_energy)
 
 labels = [UnitcellStructureView(structure).chemical_formula_reduced for structure in structures]
 pd = PhaseDiagram.from_structures(structures, energies, ids=labels)

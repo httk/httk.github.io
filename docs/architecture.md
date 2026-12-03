@@ -11,9 +11,11 @@ definitions, entry-provider contracts, record models, and `DatasetLoader` — wi
 external dependencies. Parsing, data management, protocol serving, and workflow
 execution remain capabilities in other repositories.
 
-Modules expose capabilities through registry packages such as
-`httk.registry.io`. Import-time discovery finds these packages and lets them
-register loaders or entry providers with core. A feature module and its registry
+Modules expose capabilities through registry packages in five tiers,
+`httk.registry.{cli,codes,entries,io,schemas}.<module>`: command-line commands,
+simulation-code support, entry records, file formats, and schemas. Import-time
+discovery finds these packages and lets them register commands, loaders, or
+entry providers with core. A feature module and its registry
 package can consequently remain separate while sharing the core
 registry contracts.
 

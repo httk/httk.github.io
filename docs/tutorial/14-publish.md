@@ -33,18 +33,25 @@ abbreviated real export looks like this:
 ```console
 $ unzip -p presentation-dataset.zip manifest.json | python -m json.tool
 {
-    "created_at_ns": 1792345783546740765,
+    "created_at_ns": 1796260536696630199,
     "definitions": [
+        ...
         {
             "id": "https://schemas.optimade.org/defs/v1.3/entrytypes/optimade/structures",
             "kind": "entry_type",
             "path": "definitions/entry-type-49f43a4773b3201e.json",
-            "sha256": "22f9d4f9e798fc22b4a194f709943ba164bc0078ad73f3e27d0bd168d7b03879"
+            "sha256": "a2dc7369e9a710e6282a3613fdc326d411fe858884a6448cc38b0061dc7e38dd"
         },
         ...
-    ]
+    ],
+    ...
 }
 ```
+
+Besides structures, records and runs, the entry types include the
+`references`, `notes`, `tags` and `external_database_entries` families: every
+entry store carries these standard curation links (see
+[connecting entries](https://docs.httk.org/httk-store/dev/main/connecting_entries.html#standard-links-references-notes-tags-and-external-entries)).
 
 Bundling the definitions makes the dataset self-describing: a consumer does
 not need the original Python environment, a running OPTIMADE service, or a
@@ -72,11 +79,15 @@ Initialized httk project 'raw-data' in .../raw-data/httk_project
 $ (cd raw-data && httk project export ../raw-data-export.zip)
 exported project to .../raw-data-export.zip
 $ httk project verify raw-data-export.zip
+=== raw-data-export.zip ===
 self-consistent but UNAUTHENTICATED (trust-on-first-use)
 public_key: ed25519:Rl+4BdLm5jyGGYiz42zchS1rWewkinzz3LJSI2Tw6lc=
 fingerprint: sha256:1153e1fc042cc6f1d197e8ee5e17ee7163512aeb8bd3aa366bb846b6c448a06d
 $ httk project verify --expect-key sha256:1153e1fc042cc6f1d197e8ee5e17ee7163512aeb8bd3aa366bb846b6c448a06d raw-data-export.zip
+=== raw-data-export.zip ===
 authenticated
+public_key: ed25519:Rl+4BdLm5jyGGYiz42zchS1rWewkinzz3LJSI2Tw6lc=
+fingerprint: sha256:1153e1fc042cc6f1d197e8ee5e17ee7163512aeb8bd3aa366bb846b6c448a06d
 ```
 
 The export ZIP contains ordinary project files, `httk_project/project.json`, the

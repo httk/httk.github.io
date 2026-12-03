@@ -25,7 +25,10 @@ new store holding only custom records is created with `entry_records={}`.
 
 No ORM base class, decorator, or plugin property is required. Nested frozen
 dataclasses become references; `Annotated` storage markers add indexes,
-uniqueness, skipped fields, and fixed tensor shapes.
+uniqueness, skipped fields, and fixed tensor shapes, and the layout-only
+markers `Inline()` (a tuple of small dataclasses as rows of one child table)
+and `Large()` (a big `str` or `bytes` value stored compressed) are described
+in the [backend storage guide](https://docs.httk.org/httk-store/dev/main/db.html).
 
 See the complete storable-record example in the versioned *httk-store*
 documentation listed by the {doc}`module directory <../modules>`.

@@ -53,7 +53,10 @@ httk run
 `job new` scaffolds and submits one job from the `vasp.static` workflow
 package in [httk/workflows-vasp](https://github.com/httk/workflows-vasp)
 (`vasp.relax` and `vasp.relax-static` work the same way). A job runs only a
-workflow installed in its workspace, so `--install` installs it there first.
+workflow installed in its workspace, so `--install` installs it there first;
+`httk workflow upgrade` later installs a tracked branch's new commit beside the
+old one (see
+[sharing a workflow by URI](https://docs.httk.org/httk-workflow/dev/main/workflow_packages.html#sharing-a-workflow-by-uri)).
 The packaged VASP runners use the `httk.codes.vasp` library of
 *httk-workflow-vasp*, so install that distribution
 (`pip install httk-workflow-vasp`) wherever their jobs run. The
@@ -65,7 +68,12 @@ comment) sets them, with any explicit `--parameter 'incar_tags={"ENCUT": 520}'`
 winning over derived values. `run` executes
 the manager until nothing is ready, driving the job through prepare, run, and
 publish; the results and logs end up in the job directory, which moves with
-the job's state, so `httk job show example` prints where it is.
+the job's state, so `httk job show example` prints where it is. A finished
+VASP run is finalized there: the OUTCAR is cleaned, the POTCAR is replaced by
+its summary and SHA-256, and the outputs are compressed (`OUTCAR.zst`); the
+`vasp.compress` setting (`none` keeps files plain) and its siblings are
+described under
+[finalizing outputs](https://github.com/httk/httk-workflow-vasp/blob/main/docs/helpers.md#finalizing-outputs).
 
 The same job can be created in Python:
 

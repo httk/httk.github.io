@@ -29,6 +29,13 @@ replace the mock path with your executable command. The workflow module's
 POSCAR and explains each step; its `examples/quickstart.sh` is the executable
 source for the complete sequence (run identity setup first).
 
+The workflows-vasp packages finish a successful run by cleaning the OUTCAR,
+replacing the POTCAR with `POTCAR.summary` and `POTCAR.sha256`, and compressing
+the outputs (`OUTCAR.zst`, with an `uncompressed.sha256` manifest); readers and
+collectors open the compressed files directly. `vasp.compress=none` keeps them
+plain; see
+[finalizing outputs](https://github.com/httk/httk-workflow-vasp/blob/main/docs/helpers.md#finalizing-outputs).
+
 Ordinary `httk collect` streams bounded batches and reports per-job
 failures without abandoning the sweep; use `--fail-fast` to stop at the first
 observed failure. `collect --into` retains the complete sweep in memory to
@@ -37,7 +44,11 @@ memory cost when selecting a collection sweep.
 
 The workspace holds durable state and provenance; collection is the boundary
 where finished jobs become records in *httk-store*. Re-collecting is safe and
-deduplicated. Run `httk job precheck --workspace WORKSPACE` before starting managers
+deduplicated. A structure input is converted to the format its destination
+names, and `httk collect --into` stores its original file and an import record with the
+structure; `httk job new --source-root DIR` also records the file's path
+relative to `DIR` (no other path of the creating machine is ever recorded).
+`httk collect --validate` opts into the record classes' own validation. Run `httk job precheck --workspace WORKSPACE` before starting managers
 to report missing settings, workflows that are not installed or built, and
 machine readiness.
 

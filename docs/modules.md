@@ -31,8 +31,11 @@ module. Import path: `httk.atomistic` (I/O under `httk.atomistic.io` and
 
 ### httk-analyse
 
-Generic lower-convex-hull construction and materials-science phase-diagram
-analysis. Import path: `httk.analyse`.
+Analysis of calculations and simulations: generic lower convex hulls and
+materials phase diagrams, equations of state, elastic tensors, band structures,
+densities of states, phonons, response tensors and molecular-dynamics time
+series, with typed result records and optional CrysViz visualization. Import
+path: `httk.analyse`.
 
 - API reference: {doc}`httk.analyse </reference/autoapi/httk/analyse/index>`
 - Module documentation: <https://docs.httk.org/httk-analyse/dev/main/>
@@ -40,8 +43,10 @@ analysis. Import path: `httk.analyse`.
 
 ### httk-store
 
-Data-management capabilities and validation over core's provider and definition
-contracts. Import path: `httk.store`.
+Data management over core's provider and definition contracts: SQL
+(SQLite, DuckDB, PostgreSQL, ClickHouse) and MongoDB stores, neutral queries,
+bulk ingestion, revisions and alternatives, links and curation, federation,
+validation, and a remote OPTIMADE client. Import path: `httk.store`.
 
 - API reference: {doc}`httk.store </reference/autoapi/httk/store/index>`
 - Module documentation: <https://docs.httk.org/httk-store/dev/main/>
@@ -60,8 +65,10 @@ Import paths: `httk.serve.web`, `httk.serve.optimade`, `httk.serve.http`, and
 
 ### httk-workflow
 
-Workflow and calculation orchestration capabilities. Import path:
-`httk.workflow`.
+Filesystem-native workflow workspaces, jobs and task managers, remotes and
+launchers (including Slurm and a confined workspace daemon), collection of
+workflow results and recognized calculations into records, provenance, and the
+runner SDKs. Import path: `httk.workflow`.
 
 - API reference: {doc}`httk.workflow </reference/autoapi/httk/workflow/index>`
 - Module documentation: <https://docs.httk.org/httk-workflow/dev/main/>

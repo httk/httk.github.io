@@ -28,6 +28,10 @@ repository and installs the workflow there first (`httk workflow install
 --workspace default URI` does the same on its own). The ref is canonicalized to
 the resolved commit hash and that pinned URI is recorded on the job; afterward
 the short name `vasp.relax` also works wherever a workflow is accepted.
+When the repository's branch moves on, `httk workflow upgrade` installs its
+new commit beside the old installation: queued jobs keep the commit they were
+made with, and new jobs get the upgrade (see
+[sharing a workflow by URI](https://docs.httk.org/httk-workflow/dev/main/workflow_packages.html#sharing-a-workflow-by-uri)).
 
 For a one-off job that should not touch the workspace store, `httk job new
 --embed-workflow` keeps the workflow in the job's own `workflow/` directory

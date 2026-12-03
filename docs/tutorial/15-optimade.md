@@ -7,8 +7,14 @@ provider endpoints, then assign the selected OPTIMADE base URL to `base_url`.
 
 For the captured output below, `base_url` points at a local *httk₂*
 OPTIMADE server backed by the `presentation.sqlite` store from the earlier
-tutorial sequence. The client does not depend on that server implementation;
-replace the URL with any provider endpoint.
+tutorial sequence, started in another terminal with:
+
+```console
+httk serve presentation.sqlite --no-site --port 18770
+```
+
+The client does not depend on that server implementation; replace the URL
+with any provider endpoint.
 
 ## Discover and filter structures
 
@@ -43,13 +49,20 @@ with OptimadeStore(base_url) as store:
 ```
 
 ```text
-entry types ['structures']
-matches 1
-loaded OptimadeStructure d68ac9ddb91b3bee269a37683a3541bb3dddcc4a2784861cbdcbc06c17067e8b ('Ca', 'O', 'Ti') 5
+entry types ['_httk_external_database_entries', '_httk_notes', '_httk_records', 'references', '_httk_runs', 'structures', '_httk_tags', '_httk_external_database_entries~revs', ...]
+matches 3
+loaded OptimadeStructureRemote example-1-1 ('Ca', 'O', 'Ti') 5
+loaded OptimadeStructureRemote example-1-96 ('Ca', 'O', 'Ti') 5
+loaded OptimadeStructureRemote example-1-101 ('Ca', 'O', 'Ti') 5
 ```
 
-The result is an `OptimadeStructure`, which retains the exact remote
-OPTIMADE resource. `UnitcellStructureView` loads its structural data into the
+Besides structures, the collected store serves its records and runs, the
+standard curation families (notes, tags, external database entries,
+references), and `~revs`/`~alts` endpoints for revisions and alternatives.
+The three matches are the page-06 structure, the charge-free input structure
+the collect step stored, and its relaxed result. Each row is an
+`OptimadeStructure` (a subclass bound to this service), which retains the exact
+remote OPTIMADE resource. `UnitcellStructureView` loads its structural data into the
 ordinary httk atomistic interface; the conversion happens only when the view's
 properties are requested. No remote write occurs. For one known entry URL,
 `httk.core.fetch(url, kind="optimade")` is also available, but filtered

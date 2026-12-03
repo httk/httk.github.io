@@ -14,7 +14,11 @@ include fetched failures. It is deduplicated on re-collection, so re-running is
 always safe — a job whose records already exist is skipped rather than
 duplicated. `--id-base` names the namespace of the minted entry ids, such as
 `example.records-1-1`; an id ledger beside the store, `results.sqlite.ids.sqlite`,
-keeps them stable across later collects and rebuilds.
+keeps them stable across later collects and rebuilds. A collected structure
+input also stores its source file and an import record describing where it
+came from (`job new --source-root DIR` records its path relative to `DIR`;
+by default only its name, size and SHA-256). Stores trust what they are given:
+`--validate` runs each record class's own checks before saving.
 
 ## The direct store API
 
@@ -50,6 +54,15 @@ ids: an entry `id` shared by every revision of a lineage, a per-revision
 addressed as `<id>~<kind>`. Searches and revision streams return main entries
 only by default (`only_main_alt=True`); `only_latest=True` narrows to each
 lineage's latest revision.
+
+Every entry can also carry curation without any declaration: notes, tags,
+references and links to entries of external databases (`Note`, `Tag` and
+`ExternalDatabaseEntry` from `httk.core.curation`, and `ReferenceRecord`) attach
+through `store.link(entry, "notes", note)` and the like, and are served as
+OPTIMADE relationships; see
+[standard links](https://docs.httk.org/httk-store/dev/main/connecting_entries.html#standard-links-references-notes-tags-and-external-entries).
+Record validation is opt-in in Python too: `validate_records=True` on the
+store, or `validate=True` on one `save()`.
 
 ```{admonition} In httk v1
 :class: note

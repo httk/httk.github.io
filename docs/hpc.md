@@ -131,7 +131,13 @@ prints where it is. Its console output is in the job directory's
 If the 24-hour limit interrupts a job, its manager drains and the attempt
 fails with `owner_lost`, which a later manager retries only when the job's
 `retry_policy.retry_on` lists it (and only while its retry budget lasts; see
-[Fix and resume a failed job](#fix-and-resume-a-failed-job) to raise it). Run
+[Fix and resume a failed job](#fix-and-resume-a-failed-job) to raise it). A
+workflow package declares that policy for all its jobs in
+`[workflow.retry_policy]` (for example `retry_on = ["owner_lost"]`); a
+`--command` job retries nothing. A step's `warntime` resource publishes a
+`stop_warning` time ahead of the deadline so a runner can stop cleanly; the
+workflows-vasp relaxations use it to soft-stop VASP and continue in the next
+allocation. Run
 `httk run --count 20` again until `httk job list` shows no job left to
 run. For individual records, use `httk job show` and `httk job log`.
 
@@ -191,15 +197,15 @@ revived, and a succeeded job is never changed. The full rules are in the
 ### Collecting results into a database
 
 `httk collect` needs the workflow to declare what its outputs are. A
-`--command` job has no collector, so collecting it directly would produce
-only generic records. To give `answer.txt` a named output, turn the one-command
+`--command` job has no collector, so collecting it stores at most its run,
+with no outputs. To give `answer.txt` a named output, turn the one-command
 job into a small workflow package:
 
 ```text
 my_executable/
 ├── httk_workflow.toml
 ├── run.sh       # the same wrapper shown below
-└── collect.py
+└── collect      # an executable; a collect.py would be loaded as a Python hook
 ```
 
 Declare the workflow, runner, output, and collector in
@@ -217,11 +223,10 @@ initial_step = "run"
 
 [workflow.outputs.answer]
 entry_type = "strings"
-ref = "https://example.org/types/answer"
 description = "The answer written by my_executable."
 
 [workflow.collect]
-file = "collect.py"
+file = "collect"
 ```
 
 The executable collector runs from the package directory. It reads the
@@ -251,7 +256,7 @@ for line in sys.stdin:
     print(json.dumps(response), flush=True)
 ```
 
-Make `collect.py` executable. The package's `run.sh` is the same runner shown
+Make `collect` executable. The package's `run.sh` is the same runner shown
 in the next subsection. Install the package in the workspace once, create jobs
 from it in the loop, then collect them after the runs finish:
 
@@ -261,8 +266,14 @@ for n in $(seq 1 1000); do
   httk job new my_executable --parameter n=$n --tag n$n
 done
 
-httk collect --into results.sqlite --id-base example
+httk collect --allow-job-collector --into results.sqlite --id-base example
 ```
+
+A package installed from a local directory is not a registered workflow
+provider on the collecting machine, so `--allow-job-collector` lets collection
+run the workspace's installed copy of the collector, after checking it is the
+tree the jobs ran with. Without a `ref`, the output is stored under a custom
+property definition; a declared `ref` must name a registered definition.
 
 See the {doc}`database walkthrough <walkthrough/06-database>` and the
 [httk-workflow collecting documentation](https://docs.httk.org/httk-workflow/dev/main/collecting.html).

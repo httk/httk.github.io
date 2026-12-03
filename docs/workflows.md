@@ -71,6 +71,11 @@ httk workflow list -w default
 httk workflow uninstall -w default vasp.relax
 ```
 
+`httk workflow upgrade` installs again what an installation from a branch or
+tag (or the default branch) tracks: an unchanged commit is kept, a new one is
+installed beside the old installation, which its existing jobs keep using, and
+becomes the newest installation of its short name.
+
 A `git+` URI without `#subdir`, whose repository root holds an
 `httk_plugin.toml` (and no `httk_workflow.toml`), installs every workflow
 package that manifest lists. Each is installed under its pinned member URI
@@ -208,6 +213,6 @@ module documentation.
 - {doc}`campaigns` — running and collecting jobs day to day.
 - {doc}`walkthrough/01-workflows` — authoring a package step by step.
 - [Workflow CLI](https://docs.httk.org/httk-workflow/dev/main/details/workflow_cli.html) —
-  the complete `install`/`uninstall`/`list`/`describe` reference.
+  the complete `install`/`upgrade`/`uninstall`/`list`/`show` reference.
 - [Runner SDKs](https://docs.httk.org/httk-workflow/dev/main/sdks/) — the nine
   language bridges.

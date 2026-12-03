@@ -12,10 +12,17 @@ httk-workflow`), then define and check the SSH remote. A remote only describes
 how to reach a machine; it is not the manager launcher:
 
 ```console
-httk remote add --kind ssh kappa
-httk remote set kappa host=kappa.example.org username=rar
+httk remote add kappa --kind ssh host=kappa.example.org username=rar
 httk remote check kappa
 ```
+
+`remote add` applies its `KEY=VALUE` settings as `remote set` does, so later
+changes use `httk remote set kappa KEY=VALUE`. With
+`httk remote set kappa connection_reuse=yes` (or `httk config set
+connection_reuse=yes` for every remote), later calls reuse one ssh connection
+for ten minutes instead of logging in again (a cluster that asks for a
+password or second factor also needs `interactive_auth=yes`). See the
+[remotes page](https://docs.httk.org/httk-workflow/dev/main/details/remotes.html#connection-reuse).
 
 `remote check` verifies that `httk` answers over the adapter's
 *non-interactive* shell and reports its version. This matters: a `module load`
@@ -139,6 +146,14 @@ Each manager owns its own allotment, so `--count N` starts N managers with
 auto-detected capacities split between them while explicit resource values
 remain per manager. A job requiring a resource a manager lacks is left idle
 and shown in that manager's summary.
+
+Allocations end. A step that can stop early declares `warntime` and gets a
+stop warning that long before its deadline; the VASP relaxations declare five
+minutes and stop VASP cleanly then, so a later manager resumes them. Which
+failures are retried automatically, such as a manager lost with its
+allocation, is the workflow's `[workflow.retry_policy]`; see
+[winding down before the deadline](https://docs.httk.org/httk-workflow/dev/main/details/taskmanager.html#winding-down-before-the-deadline)
+and [retry policies](https://docs.httk.org/httk-workflow/dev/main/details/workflow_packages.html#workflow-retry-policy).
 
 ```{admonition} In httk v1
 :class: note

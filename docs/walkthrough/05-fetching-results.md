@@ -9,9 +9,10 @@ has been adopted.
 httk pull kappa:runs
 ```
 
-`pull` brings home every `succeeded` job; `--job` (a job UUID, repeatable),
-`--state` and `--step` replace that selection, and `httk job move --job
-JOB-UUID kappa:runs default` is the general form. `--tree` brings a job home together with its spawned descendants. The jobs are
+`pull` brings home every `succeeded` job, each root together with its
+children; `--job` (a job UUID, repeatable), `--state` and `--step` replace
+that selection, and `httk job move --job JOB-UUID kappa:runs default` is the
+general form (`pull` is `job move --tree --state succeeded`). The jobs are
 first held on the remote, out of its state trees, then copied home and adopted
 into the states they left, and only then is the remote hold released. The pull
 also replaces the inert `away` copies the push left at home
@@ -22,8 +23,9 @@ Each move is a bundle of complete job directories, checked strictly on
 adoption: no symlink or special file in protocol positions, and every job's
 `job.json` agreeing with the bundle manifest. A succeeded job's seal travels
 inside its payload, so the seal can still be verified at home. Delivery is at
-least once: an interrupted fetch is finished by re-running the same
-`job move` command or `httk job move --resume`, and
+least once: an interrupted fetch is finished by re-running the same `pull`
+(every run re-drives the held transfers bound for its destination) or
+`httk job move --resume kappa:runs`, and
 `httk workspace status` lists the holds still in flight.
 
 ```{admonition} In httk v1
@@ -58,6 +60,13 @@ in a store with `--into` — that is page {doc}`06-database`:
 ```console
 httk collect --into results.sqlite --id-base example
 ```
+
+A succeeded job of the VASP workflows comes home already finalized, as v1's
+end-of-job cleanup did: its `OUTCAR` cleaned of per-k-point blocks, its
+`POTCAR` replaced by `POTCAR.summary` and `POTCAR.sha256`, and the other
+output files compressed (`OUTCAR.zst` by default; the `vasp.compress` setting
+chooses). The *httk₂* readers and collectors decompress transparently; see
+[finalizing outputs](https://github.com/httk/httk-workflow-vasp/blob/main/docs/helpers.md#finalizing-outputs).
 
 ```{admonition} In httk v1
 :class: note

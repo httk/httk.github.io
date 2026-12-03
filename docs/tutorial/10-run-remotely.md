@@ -35,8 +35,7 @@ the workspace, and the transfer ships the workflow the jobs need.
 once (`--job` narrows the selection):
 
 ```console
-httk remote add --kind ssh kappa
-httk remote set kappa host=kappa.example.org username=rar
+httk remote add kappa --kind ssh host=kappa.example.org username=rar
 httk remote check kappa
 httk workspace init kappa:runs
 httk launcher add --kind slurm --global cluster

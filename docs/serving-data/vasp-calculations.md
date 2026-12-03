@@ -243,7 +243,10 @@ curl --get http://127.0.0.1:8080/v1/_httk_runs \
 ```
 
 The first request lists the entry types `structures`, `_httk_records` and
-`_httk_runs`, and the endpoints for their revisions and alternatives. The
+`_httk_runs`, and the endpoints for their revisions and alternatives, together
+with `references`, `_httk_notes`, `_httk_tags` and
+`_httk_external_database_entries`, the targets of the standard curation links
+every entry can carry. The
 second describes the records. They serve the values of *httk₂*'s curated
 record types: here `_httk_total_energy`, under the definition
 `https://schemas.httk.org/defs/v0.1/properties/core/total_energy`, with unit

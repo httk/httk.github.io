@@ -14,14 +14,17 @@ from httk.atomistic import UnitcellStructureRecord
 
 search = store.searcher()
 structure = search.variable(UnitcellStructureRecord)
-search.add(structure.species_at_sites.has_any("O"))
+search.add(structure.normalized_composition.amounts.element.has_any("O"))
 results = search.results(structure=structure)
 
 for row in results:
     print("Found", len(row.structure.species_at_sites), "sites")
 ```
 
-Result rows are lazy `UnitcellStructureRecord` instances. Calling `results()`
+The condition follows the stored composition to its element symbols.
+`species_at_sites` holds species *names* instead, which carry the charge when
+the CIF states oxidation states (`O2-` for this perovskite). Result rows are
+lazy `UnitcellStructureRecord` instances. Calling `results()`
 freezes the query plan; later changes to `search` do not change this result set.
 
 By default `store.searcher()` returns every row of every lineage but only main
@@ -157,7 +160,7 @@ through the expired cursor row raises `ExpiredCursorRowError`.
 ## Query list fields as sets
 
 List fields use explicit set operations. This record has two site species, so
-the three predicates make their meanings visible:
+the three predicates, asked about `Xe` alone, make their meanings visible:
 
 ```python
 from httk.atomistic import UnitcellStructure
@@ -172,10 +175,13 @@ store.save(set_record)
 for operation in ("has_any", "has_only", "is_in"):
     search = store.searcher()
     structure = search.variable(UnitcellStructureRecord)
-    expression = getattr(structure.species_at_sites, operation)("Xe", "O")
+    expression = getattr(structure.species_at_sites, operation)("Xe")
     search.add(expression)
     print(operation, len(search.results(structure=structure)))
 ```
+
+The mixed `Xe`/`O` record counts for `has_any` (4 rows) but not for `has_only`
+or `is_in` (3 rows each).
 
 `has_any` means at least one child value is in the set. `has_only` means every
 child value is in it, and `is_in` has that same for-all meaning on a child

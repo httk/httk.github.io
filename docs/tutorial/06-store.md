@@ -48,7 +48,9 @@ changing its content id.
 `SqliteStore()` without a filename creates an in-memory database. Rationals,
 surd bases, precisions, and periodicity are stored exactly. Species float fields
 round-trip at IEEE-double fidelity; the SQL layer may normalize `-0.0` to `+0.0`.
-User-defined frozen dataclasses remain the model for custom data.
+User-defined frozen dataclasses remain the model for custom data. Stores trust
+what they are given: a record class's own checks run only when asked, with
+`validate_records=True` on the store or `save(..., validate=True)`.
 
 The same neutral store vocabulary is also available through `MongoStore` when
 MongoDB is the operational backend. For SQL stores, `store.bulk_ingest()` is

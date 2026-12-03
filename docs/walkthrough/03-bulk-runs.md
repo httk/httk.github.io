@@ -9,10 +9,11 @@ are made.
 
 ## From Python, streaming a query
 
-Open the DuckDB store from page 02, select the structures whose formula
+Open the DuckDB store from page 02, select the structures whose composition
 contains silicon, and stream those records into `new_jobs`. The
-`species_at_sites.has_any("Si")` predicate is the portable stored-record
-selector for this composition query:
+`normalized_composition.amounts.element.has_any("Si")` predicate selects by
+element, whatever charge the species carry (`species_at_sites` holds species
+labels such as `"Si4+"`):
 
 ```python
 from pathlib import Path
@@ -24,7 +25,7 @@ from httk.workflow import Workspace, new_jobs
 store = DuckdbStore("source.duckdb")
 search = store.searcher()
 record = search.variable(UnitcellStructureRecord)
-search.add(record.species_at_sites.has_any("Si"))
+search.add(record.normalized_composition.amounts.element.has_any("Si"))
 results = search.results(structure=record)
 
 workspace = Workspace.initialize(Path("runs"))
@@ -33,7 +34,7 @@ items = (
         "inputs": {
             "structure": UnitcellStructureView(row.structure).without_charges(),
         },
-        "tag": row.structure.id[:12],
+        "tag": row.structure.id,
         "provenance": {"inputs": {"entity": {"type": "amdb_material", "id": row.structure.id}}},
     }
     for row in results
@@ -55,7 +56,8 @@ matching records nor the jobs have to be materialized in memory. The
 the VASP workflow consumes, while `without_charges()` makes the VASP boundary
 explicit. Each item's `provenance` claims, from creation, that the job is
 *for* the corresponding database entity, via an `entity` input edge naming it
-by its stable ledger key — the same `row.structure.id` used for the tag.
+by its stable ledger key — the same `row.structure.id` (such as
+`httk.source-1-7`) used as the job's tag.
 
 ## From the CLI
 
@@ -110,6 +112,6 @@ name is kept with a warning, because parameters are deliberately open.
 - {doc}`../campaigns` — the four-command cycle and how a large campaign
   partitions.
 - <https://docs.httk.org/httk-workflow/dev/main/details/workflow_cli.html> — the
-  complete `httk workflow` command tree.
+  complete workflow command line.
 - <https://docs.httk.org/httk-workflow/dev/main/details/runtime_helpers.html> —
   authoring a runner and its instantiate hook.

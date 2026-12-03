@@ -24,7 +24,12 @@ your local store, `OptimadeStore` is the synchronous read-only OPTIMADE client;
 discover an endpoint, query it, and save any resources you want to analyze
 locally.
 
+Beyond hulls, *httk-analyse* fits equations of state and analyses elastic
+tensors, electronic band structures and densities of states, phonons,
+molecular-dynamics series, defects and surfaces, and returns typed result
+records that can be stored like any other record.
+
 ## Read next
 
-- [Generic lower hulls](https://docs.httk.org/httk-analyse/dev/main/generic-hulls.html) and [phase diagrams](https://docs.httk.org/httk-analyse/dev/main/phase-diagrams.html).
+- [Generic lower hulls](https://docs.httk.org/httk-analyse/dev/main/generic-hulls.html), [phase diagrams](https://docs.httk.org/httk-analyse/dev/main/phase-diagrams.html), [equations of state](https://docs.httk.org/httk-analyse/dev/main/equations-of-state.html), and the [full module guide](https://docs.httk.org/httk-analyse/dev/main/).
 - [OPTIMADE client](https://docs.httk.org/httk-store/dev/main/details/db-optimade-client.html), [data queries](https://docs.httk.org/httk-store/dev/main/db.html), and [database details](https://docs.httk.org/httk-store/dev/main/details/db.html).

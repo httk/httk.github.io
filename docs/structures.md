@@ -68,6 +68,11 @@ supplied by the caller, or found from covalent radii. Classification then has tw
 more levels between the Wyckoff-only prototype and the refined one: an anonymous
 protonettype and an assigned protonetstructure, whose labels add the bonding net,
 the bond shape at each site and, on molecular bonds, a torsion letter.
+`structure.bonds_dimensions` tells whether the bonded atoms form molecules,
+chains, layers or frameworks, and stored structures can be searched on it as
+`_httk_bonds.dimensions`. Torsions stated by a CIF `_geom_torsion_` loop are
+kept with the network. `cif_references` returns the bibliography of a CIF block
+as reference records.
 
 ## Read next
 
