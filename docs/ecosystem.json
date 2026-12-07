@@ -1,12 +1,12 @@
 {
   "modules": {
     "httk-analyse": {
-      "commit": "c93cd9d331461460aaecb1eeeb787247012f3fd0",
+      "commit": "97f66faec404317966839119168b6d3044e860ae",
       "distribution_version": "2.1.5",
       "version": "v2.1.5"
     },
     "httk-atomistic": {
-      "commit": "a8af134b2bff99b592cd01b696395a08ac898743",
+      "commit": "2576f5894b5bd6161e1e4cc36b0e12ab595977bf",
       "distribution_version": "2.1.5",
       "version": "v2.1.5"
     },
@@ -21,12 +21,12 @@
       "version": "v2.1.5"
     },
     "httk-store": {
-      "commit": "03c7ebdd70131ef0616079185524e1d4b490dda5",
+      "commit": "7537d1213e81930dec48b15ad342819030fb69c1",
       "distribution_version": "2.1.5",
       "version": "v2.1.5"
     },
     "httk-workflow": {
-      "commit": "5d59c94750a08d892d9d753cae39ddc1dc73ab61",
+      "commit": "34e907b539af0cc11e0a479b80a5a410911b8816",
       "distribution_version": "2.1.5",
       "version": "v2.1.5"
     }
