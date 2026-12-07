@@ -65,6 +65,11 @@ def main() -> None:
             check=True,
         )
         assert (Path(directory) / "results.sqlite").is_file()
+        succeeded = list((Path(directory) / "workspace/jobs/succeeded").glob("*"))
+        assert len(succeeded) == 1, (
+            f"the quickstart job did not succeed (succeeded: {succeeded}); its VASP "
+            "workflow needs httk-workflow-vasp (docs/requirements-codes.txt)"
+        )
     print("First-use structure, storage, serving, and mock workflow examples passed.")
 
 

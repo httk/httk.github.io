@@ -1,0 +1,4 @@
+# Simulation-code support that the executed examples need (the quickstart's
+# VASP job and serving-data/vasp-calculations.md). Installed with --no-deps
+# after the module checkouts; pin released versions only.
+httk-workflow-vasp==0.5.0

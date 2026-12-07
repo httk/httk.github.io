@@ -57,6 +57,8 @@ jobs:
           pip install -e submodules/httk-store --no-deps
           pip install -e submodules/httk-serve --no-deps
           pip install -e submodules/httk-workflow --no-deps
+          # Older release trees predate the code-support pins.
+          if [ -f docs/requirements-codes.txt ]; then pip install -r docs/requirements-codes.txt --no-deps; fi
           pip install -e ".[docs]" --no-deps
           pip check
           PYTHONPATH=submodules/httk-core/src python -m httk.core.docs ecosystem-manifest --submodules-dir submodules --verify docs/ecosystem.json --require-release-tags

@@ -51,6 +51,7 @@ jobs:
           pip install -e submodules/httk-store --no-deps
           pip install -e submodules/httk-serve --no-deps
           pip install -e submodules/httk-workflow --no-deps
+          pip install -r docs/requirements-codes.txt --no-deps
           pip install -e ".[docs]" --no-deps
           pip check
       - name: Verify release pins and top-site release
