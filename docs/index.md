@@ -50,13 +50,13 @@ each with its recommended `default` feature extras:
 pip install httk2
 ```
 
-Simulation-code support is separate. VASP support is a metapackage extra; the
-other codes are not yet on PyPI and install from GitHub, for example Quantum
-ESPRESSO:
+Simulation-code support is separate. ABINIT, GROMACS, LAMMPS, phonopy, Quantum
+ESPRESSO and VASP support are metapackage extras, and `httk2[codes]` installs
+all six; CP2K and ORCA support are not yet on PyPI and install from GitHub:
 
 ```bash
-pip install "httk2[vasp]"
-pip install "httk-workflow-qe @ git+https://github.com/httk/httk-workflow-qe"
+pip install "httk2[qe]"
+pip install "httk-workflow-cp2k @ git+https://github.com/httk/httk-workflow-cp2k"
 ```
 
 The metapackage repository also serves the development workflow: its

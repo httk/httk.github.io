@@ -90,10 +90,11 @@ Support for each simulation code is a separate distribution (repository
 - [*httk-workflow-qe*](https://github.com/httk/httk-workflow-qe): `httk.codes.qe`, Quantum ESPRESSO `pw.x` inputs, output parsing and supervised runs.
 - [*httk-workflow-vasp*](https://github.com/httk/httk-workflow-vasp): `httk.codes.vasp`, VASP input preparation, supervised runs, diagnosis and collection.
 
-*httk-workflow-vasp* is on PyPI: install it with `pip install httk-workflow-vasp`
-or through the metapackage with `pip install "httk2[vasp]"`. The others are not
-yet on PyPI; install them from GitHub, for example
-`pip install "httk-workflow-qe @ git+https://github.com/httk/httk-workflow-qe"`.
+All but *httk-workflow-cp2k* and *httk-workflow-orca* are on PyPI: install one
+directly, for example `pip install httk-workflow-qe`, or through the metapackage
+with `pip install "httk2[qe]"`; `pip install "httk2[codes]"` installs all six.
+Install the other two from GitHub, for example
+`pip install "httk-workflow-orca @ git+https://github.com/httk/httk-workflow-orca"`.
 Plain `pip install httk2` installs only the six runtime modules. In
 development checkouts, `make install-<code>` and `make install-codes` in the
 `httk2` repository clone missing `httk-workflow-<code>` checkouts and install
