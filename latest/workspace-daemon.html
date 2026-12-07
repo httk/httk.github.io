@@ -1,0 +1,700 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API Reference" href="reference/autoapi/index.html"><link rel="prev" title="High-throughput on HPC systems" href="hpc.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Run Slurm jobs through a mounted exchange - httk₂ 2.1.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/selector.css?v=626bada3" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">httk₂ 2.1.5 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">httk₂ 2.1.5 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Module directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structures.html">Structures and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data.html">Storing, querying, and serving data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving-data.html">Serve data over OPTIMADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="campaigns.html">Compute campaigns, small and large</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Finding, installing and writing workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authoring.html">Writing a new httk module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial/index.html">The <em>httk₂</em> tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough/index.html">A walkthrough of <em>httk₂</em></a></li>
+<li class="toctree-l1"><a class="reference internal" href="hpc.html">High-throughput on HPC systems</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Run Slurm jobs through a mounted exchange</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/autoapi/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/index.html"><em>httk₂</em> notebook examples</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/workspace-daemon.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="run-slurm-jobs-through-a-mounted-exchange">
+<h1>Run Slurm jobs through a mounted exchange<a class="headerlink" href="#run-slurm-jobs-through-a-mounted-exchange" title="Link to this heading">¶</a></h1>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">mount-daemon</span></code> adapter when you want to send jobs over a mount such as
+SSHFS and control Slurm through signed files. The workspace on the cluster has
+an <strong>exchange</strong> directory, <code class="docutils literal notranslate"><span class="pre">WORKSPACE/exchange/</span></code>. You mount only that, never
+the workspace. The workspace’s own managers serve it: they adopt the jobs you
+drop into <code class="docutils literal notranslate"><span class="pre">inbox</span></code> and return finished ones to <code class="docutils literal notranslate"><span class="pre">outbox</span></code>. An operator also runs
+<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">daemon</span></code>, a small broker that starts, queries and cancels
+managers on signed requests. A start selects an operator-approved Slurm
+launcher; clients cannot attach commands, Slurm options or changed manager
+settings to it. Jobs keep running whether or not the daemon is running.</p>
+<p>This guide describes the current development implementation in <em>httk-workflow</em>.
+Check that both installations provide <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">daemon</span> <span class="pre">--help</span></code> and
+<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">manager</span> <span class="pre">--help</span></code>. The ordinary SSH remote and Slurm launcher
+in <a class="reference internal" href="hpc.html"><span class="doc">High-throughput on HPC systems</span></a> remain separate execution paths.</p>
+<section id="what-runs-where">
+<h2>What runs where<a class="headerlink" href="#what-runs-where" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Client</p></td>
+<td><p>Ejects jobs into the exchange and adopts finished ones, signs requests with your httk identity, verifies replies.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slurm allocation</p></td>
+<td><p>Runs the trusted manager, unconfined, as the workspace owner. The manager serves the exchange (adopts from <code class="docutils literal notranslate"><span class="pre">inbox</span></code>, returns finished jobs to <code class="docutils literal notranslate"><span class="pre">outbox</span></code>) and starts every job attempt in its own Bubblewrap sandbox.</p></td>
+</tr>
+<tr class="row-even"><td><p>Destination daemon</p></td>
+<td><p>Runs inside Bubblewrap, reads signed requests, checks authorization and approved launchers, invokes fixed Slurm operations to start, query and cancel managers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Daemon private directory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WORKSPACE/.httk-workspace/daemon/</span></code>; hidden from confined jobs and not exported.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The remote host, the installation, the operator’s launchers and the workspace
+settings are trusted. The manager is trusted too and runs unconfined, so it may
+read the private directory. Each job
+attempt, and each rank of a parallel launch, is confined: it can write only its
+own job directory, it can read the workspace, and it has no scheduler
+authority. The broker runs only <em>httk</em> code and the Slurm clients, so it sees
+the host filesystem read-only (Slurm, MUNGE, user database) and writes only
+<code class="docutils literal notranslate"><span class="pre">WORKSPACE/exchange</span></code> and <code class="docutils literal notranslate"><span class="pre">WORKSPACE/.httk-workspace/daemon/broker</span></code>. Confined
+jobs see the workspace read-only with <code class="docutils literal notranslate"><span class="pre">.httk-workspace/daemon/</span></code> hidden under an
+empty tmpfs. The
+<a class="reference external" href="https://docs.httk.org/httk-workflow/dev/main/details/workspace_daemon.html">full daemon reference</a>
+specifies the layout, confinement settings and deployment checks.</p>
+</section>
+<section id="find-your-client-public-key">
+<span id="1-find-your-client-public-key"></span><h2>1. Find your client public key<a class="headerlink" href="#find-your-client-public-key" title="Link to this heading">¶</a></h2>
+<p>On the computer that will send requests, inspect your existing identities:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk identity list --json</span>
+</pre></div>
+</div>
+<p>Each entry has <code class="docutils literal notranslate"><span class="pre">short</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">email</span></code>, <code class="docutils literal notranslate"><span class="pre">public_key</span></code> and <code class="docutils literal notranslate"><span class="pre">default</span></code>. Use the
+<code class="docutils literal notranslate"><span class="pre">public_key</span></code> of the default identity: the daemon client signs with that identity.
+To select another existing identity, run <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">identity</span> <span class="pre">default</span> <span class="pre">SHORT</span></code>, replacing
+<code class="docutils literal notranslate"><span class="pre">SHORT</span></code> with its short name. To establish an identity when none exists:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk setup --name "Your Name" --email you@example.org</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">setup</span></code> preserves an existing default identity. To print just the selected
+public key:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk identity key</span>
+</pre></div>
+</div>
+<p>Give the destination operator the <strong>complete <code class="docutils literal notranslate"><span class="pre">ed25519:...</span></code> string</strong>, including
+the prefix. If the command instead reports that no identity or signing key is
+configured, finish identity setup before continuing. Run these commands with the same user and <code class="docutils literal notranslate"><span class="pre">HTTK_CONFIG_HOME</span></code>
+as the client commands below. Never copy your client private key into the
+workspace or exchange.</p>
+<p>There are three separate credentials:</p>
+<ul class="simple">
+<li><p>Your httk public key is given to the daemon as an <code class="docutils literal notranslate"><span class="pre">authorized_keys</span></code> entry; your private
+key stays on the client and signs requests.</p></li>
+<li><p>The daemon has its own response-signing key. Its public half is in
+<code class="docutils literal notranslate"><span class="pre">daemon.json</span></code> in the exchange; confirm it with the operator through a trusted
+channel.</p></li>
+<li><p>Slurm uses the site’s authentication, for example MUNGE. Httk signatures
+authorize mailbox requests; they do not replace Slurm authentication.</p></li>
+</ul>
+</section>
+<section id="approve-a-launcher-on-the-destination">
+<span id="2-approve-a-launcher-on-the-destination"></span><h2>2. Approve a launcher on the destination<a class="headerlink" href="#approve-a-launcher-on-the-destination" title="Link to this heading">¶</a></h2>
+<p>Run this section on the cluster as the daemon operator. Install <em>httk-workflow</em>
+and its dependencies in a trusted location visible on compute nodes. The site
+needs Linux, Bubblewrap 0.6 or later (0.8.0 or later also blocks nested user
+namespaces inside the sandbox),
+permitted unprivileged user namespaces, and Slurm 23.11.6 or later.</p>
+<p>There is no special layout: the exchange is the <code class="docutils literal notranslate"><span class="pre">exchange/</span></code> directory of the
+workspace. Example mapping:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>Destination path</p></th>
+<th class="head"><p>Client mount path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Workspace</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/srv/httk/example/workspace</span></code></p></td>
+<td><p>Not mounted</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exchange</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/srv/httk/example/workspace/exchange</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/cluster/exchange</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Daemon private directory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/srv/httk/example/workspace/.httk-workspace/daemon/</span></code></p></td>
+<td><p>Not exported</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An unconfined workspace copy (for example, your own <code class="docutils literal notranslate"><span class="pre">rsync</span></code> or <code class="docutils literal notranslate"><span class="pre">tar</span></code>) includes
+<code class="docutils literal notranslate"><span class="pre">.httk-workspace/daemon/</span></code>; a new <code class="docutils literal notranslate"><span class="pre">init</span></code> creates a new key, while exchange
+transfers and <code class="docutils literal notranslate"><span class="pre">job</span> <span class="pre">eject</span></code> move job bundles only and never include it.</p>
+<p>The private directory is mode <code class="docutils literal notranslate"><span class="pre">0700</span></code> and contains the configuration, response
+seed, active snapshot pointer, immutable snapshots, manager output and ledger.
+The broker binds writable only <code class="docutils literal notranslate"><span class="pre">WORKSPACE/exchange</span></code> and
+<code class="docutils literal notranslate"><span class="pre">WORKSPACE/.httk-workspace/daemon/broker</span></code>; its other host reads are read-only.
+The ledger works on any filesystem with POSIX rename semantics; it needs no hard
+links or file locks. The workspace’s shared filesystem makes manager output
+reachable from batch nodes. The exchange writer must be the workspace owner’s
+account (a separate transport UID is unsupported); an SSHFS mount path alone
+does not restrict that account, so restricting its SFTP access is a site matter.
+Keep the trusted <em>httk</em> installation, launcher bundles, Python interpreter and
+Slurm clients outside the workspace; their existing ownership and
+world-writability rules remain unchanged. The exchange must be the workspace’s
+own <code class="docutils literal notranslate"><span class="pre">exchange/</span></code>.</p>
+<p>Create the workspace and an ordinary global <code class="docutils literal notranslate"><span class="pre">slurm</span></code> launcher that sets
+<code class="docutils literal notranslate"><span class="pre">manager.confine=bwrap</span></code>. Setup reads only the launcher, never workspace
+settings:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk workspace init --name runs /srv/httk/example/workspace</span>
+<span class="go">httk launcher add --kind slurm --global small \</span>
+<span class="go">  manager.confine=bwrap slurm.cpus_per_task=2 slurm.mem=4G \</span>
+<span class="go">  slurm.time_limit=01:00:00 slurm.partition=batch \</span>
+<span class="go">  manager.workers=2</span>
+<span class="go">httk launcher set small --add confine.readonly_paths=/software</span>
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">batch</span></code> with a partition valid at your site; add <code class="docutils literal notranslate"><span class="pre">slurm.account</span></code> if
+required. You can create and approve several launchers. Every start launches
+one manager; workers share that manager’s capacity. Attempts see the workspace
+read-only and their own job directory writable. Everything else they need at
+run time, such as a module tree, a conda prefix or code binaries, must be listed
+in <code class="docutils literal notranslate"><span class="pre">confine.readonly_paths</span></code>; <code class="docutils literal notranslate"><span class="pre">launcher</span> <span class="pre">set</span> <span class="pre">NAME</span> <span class="pre">--add</span> <span class="pre">confine.readonly_paths=PATH</span></code> extends the computed default
+(<code class="docutils literal notranslate"><span class="pre">/usr</span></code>, <code class="docutils literal notranslate"><span class="pre">/etc</span></code>, the Python installation and where <em>httk</em> is imported from)
+without restating it. <code class="docutils literal notranslate"><span class="pre">init</span></code> ends with the broker check.</p>
+<p>Initialize, check the broker, and run it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk daemon init /srv/httk/example/workspace \</span>
+<span class="go">  --add launchers=small \</span>
+<span class="go">  --add authorized_keys=ed25519:REPLACE_WITH_CLIENT_PUBLIC_KEY</span>
+<span class="go">httk daemon check /srv/httk/example/workspace</span>
+<span class="go">httk daemon run /srv/httk/example/workspace</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">init</span></code> enables the workspace’s exchange extension if needed, saves the daemon configuration, prints it,
+and writes the public <code class="docutils literal notranslate"><span class="pre">exchange/daemon.json</span></code>. On a workspace with the exchange
+extension enabled, every manager must confine its attempts
+(<code class="docutils literal notranslate"><span class="pre">manager.confine=bwrap</span></code>). <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">daemon</span> <span class="pre">show</span></code> prints the
+configuration again. <code class="docutils literal notranslate"><span class="pre">check</span></code> tests the real broker sandbox and scheduler
+clients; it does not submit a compute job. <code class="docutils literal notranslate"><span class="pre">run</span></code> stays in the foreground; a
+site service supervisor may manage it. Within the new layout, <code class="docutils literal notranslate"><span class="pre">init</span></code> refuses an
+existing <code class="docutils literal notranslate"><span class="pre">.httk-workspace/daemon/</span></code>; remove it and initialize again. An
+enrollment from the earlier layout is not migrated. Reconcile outstanding
+work first, then run <code class="docutils literal notranslate"><span class="pre">init</span></code>; clients must re-pin the new daemon key from the
+new <code class="docutils literal notranslate"><span class="pre">daemon.json</span></code> handoff. Remove old state and snapshot directories by hand
+(<code class="docutils literal notranslate"><span class="pre">workspace-daemons/&lt;hash&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;hash&gt;.snapshots</span></code> below the <em>httk</em> data
+directory by default). A snapshot from an earlier policy format is refused at
+start; there is no migration.</p>
+</section>
+<section id="connect-the-client-and-send-jobs">
+<span id="3-connect-the-client-and-send-jobs"></span><h2>3. Connect the client and send jobs<a class="headerlink" href="#connect-the-client-and-send-jobs" title="Link to this heading">¶</a></h2>
+<p>Mount the exchange with your site’s SSHFS arrangement, without
+<code class="docutils literal notranslate"><span class="pre">follow_symlinks</span></code> and outside any local workspace. Then, in your client project:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk remote add --kind mount-daemon confined</span>
+<span class="go">httk remote set confined exchange=/mnt/cluster/exchange</span>
+<span class="go">httk remote check confined</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--global</span></code> with <code class="docutils literal notranslate"><span class="pre">remote</span> <span class="pre">add</span></code> for a user-wide remote. <code class="docutils literal notranslate"><span class="pre">remote</span> <span class="pre">set</span></code> pins the
+workspace from <code class="docutils literal notranslate"><span class="pre">exchange.json</span></code> and, when <code class="docutils literal notranslate"><span class="pre">daemon.json</span></code> exists, the daemon
+identities, without sending a command; confirm them with the operator. Without
+<code class="docutils literal notranslate"><span class="pre">daemon.json</span></code> only the workspace is pinned: sending and fetching jobs and
+reading status work, signed requests do not. <code class="docutils literal notranslate"><span class="pre">remote</span> <span class="pre">check</span></code> reads
+<code class="docutils literal notranslate"><span class="pre">exchange.json</span></code> and, with the daemon pinned, sends a signed health request. The
+daemon must be running and your public key authorized for that.</p>
+<p>Create jobs in a local workspace as in <a class="reference internal" href="campaigns.html"><span class="doc">Compute campaigns, small and large</span></a>, then eject one into the
+exchange inbox using its actual job ID. The job must be fresh (never run) and
+have no parent:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk job eject JOB /mnt/cluster/exchange/inbox</span>
+</pre></div>
+</div>
+<p>The bundle is copied into the mount under a hidden partial name and renamed
+into <code class="docutils literal notranslate"><span class="pre">inbox/</span></code> when complete; a failed delivery returns the job to the state it
+left. Any unrestricted confined manager (no <code class="docutils literal notranslate"><span class="pre">--placement</span></code> or pool
+restriction) of the workspace adopts it, with a fresh UUID, keeping your job
+UUID as its exchange name. The job’s workflow must be installed in the
+destination workspace (<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">workflow</span> <span class="pre">install</span> <span class="pre">--workspace</span> <span class="pre">runs</span> <span class="pre">…</span></code>, an operator
+task); until then the adopted job waits. Generic <code class="docutils literal notranslate"><span class="pre">confined:runs</span></code> execution is
+refused: use the typed commands below to control managers.</p>
+</section>
+<section id="start-inspect-and-cancel-a-manager">
+<span id="4-start-inspect-and-cancel-a-manager"></span><h2>4. Start, inspect and cancel a manager<a class="headerlink" href="#start-inspect-and-cancel-a-manager" title="Link to this heading">¶</a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk remote check confined</span>
+<span class="go">httk run -w confined:runs --configuration small</span>
+<span class="go">httk manager status confined --handle MANAGER_HANDLE</span>
+<span class="go">httk manager cancel confined --handle MANAGER_HANDLE</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">remote</span> <span class="pre">check</span></code> prints the daemon’s published <code class="docutils literal notranslate"><span class="pre">daemon.json</span></code>: each approved
+configuration with its digest and its resource settings, namely
+<code class="docutils literal notranslate"><span class="pre">manager.workers</span></code>, <code class="docutils literal notranslate"><span class="pre">slurm.partition</span></code>, <code class="docutils literal notranslate"><span class="pre">slurm.nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">slurm.ntasks</span></code>,
+<code class="docutils literal notranslate"><span class="pre">slurm.ntasks_per_node</span></code>, <code class="docutils literal notranslate"><span class="pre">slurm.cpus_per_task</span></code>, <code class="docutils literal notranslate"><span class="pre">slurm.mem</span></code>, <code class="docutils literal notranslate"><span class="pre">slurm.gres</span></code>,
+<code class="docutils literal notranslate"><span class="pre">slurm.time_limit</span></code> and <code class="docutils literal notranslate"><span class="pre">slurm.time_limit_max</span></code> where set (time limits as
+<code class="docutils literal notranslate"><span class="pre">[D-]HH:MM:SS</span></code>). Every other launcher setting, such as the prelude, launch
+commands, confinement and account, stays private to the operator.</p>
+<p>Use the returned opaque manager handle as <code class="docutils literal notranslate"><span class="pre">MANAGER_HANDLE</span></code>. Without
+<code class="docutils literal notranslate"><span class="pre">--handle</span></code>, <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">manager</span> <span class="pre">status</span> <span class="pre">confined</span></code> instead prints the
+passive <code class="docutils literal notranslate"><span class="pre">status.json</span></code> and <code class="docutils literal notranslate"><span class="pre">managers.json</span></code> from the exchange, which are
+informational.</p>
+<p><code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">run</span> <span class="pre">--time-limit</span> <span class="pre">DURATION</span></code> (Slurm <code class="docutils literal notranslate"><span class="pre">--time</span></code> syntax) gives this one manager a
+different allocation length. It may not exceed the launcher’s
+<code class="docutils literal notranslate"><span class="pre">slurm.time_limit_max</span></code>, which defaults to its <code class="docutils literal notranslate"><span class="pre">slurm.time_limit</span></code>, so by default
+a start can only shorten it. The daemon refuses a longer request with
+<code class="docutils literal notranslate"><span class="pre">time_limit_exceeded</span></code>. The response and the <code class="docutils literal notranslate"><span class="pre">managers.json</span></code> row show the
+effective <code class="docutils literal notranslate"><span class="pre">time_limit</span></code>.</p>
+<p>Each call generates a fresh request ID, writes it to stderr, and writes a verified
+JSON response to stdout. A call that times out has not necessarily failed: its
+request may still be queued in the exchange, and the daemon applies it when it
+picks it up, until the request expires. To keep waiting for that request, repeat
+the operation with <strong><code class="docutils literal notranslate"><span class="pre">--request-id</span> <span class="pre">ID</span></code> (the ID the call printed) and identical
+fields</strong>. The client caches the exact signed request; the daemon’s durable ledger
+prevents such a retry from submitting twice. Repeating <code class="docutils literal notranslate"><span class="pre">start</span></code> without
+<code class="docutils literal notranslate"><span class="pre">--request-id</span></code> sends a new request and may start a second manager. Do not generate a new ID or delete request
+history to resolve an uncertain submission. Ask the operator to reconcile it.
+Run original and retry commands as the same user with the same httk data directory
+(<code class="docutils literal notranslate"><span class="pre">HTTK_DATA_HOME</span></code>, otherwise <code class="docutils literal notranslate"><span class="pre">$XDG_DATA_HOME/httk</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.local/share/httk</span></code>).
+Retain its <code class="docutils literal notranslate"><span class="pre">daemon-requests/</span></code> cache so retries reuse the original signature.</p>
+<p>Requests include signed timestamps, with <strong>130 minutes of allowed clock skew</strong>
+on each side. Default lifetime is one hour, so first execution can fall between
+creation minus 130 minutes and expiry plus 130 minutes. Completed responses can
+be replayed after expiry by a still-authorized signer, for as long as the daemon
+keeps them (<code class="docutils literal notranslate"><span class="pre">retention.daemon_history_days</span></code>, 30 days by default); replay does
+not resubmit.
+Busy, capacity, conflicting-request, wrong-workspace and wrong-enrollment
+refusals are not recorded, so a retry of those is decided afresh. The file-level rules of the
+exchange, the request/response mailbox and the confined launch files are in the
+<a class="reference external" href="https://docs.httk.org/httk-workflow/dev/main/details/workflow_filesystem_api.html#daemon-mailbox">filesystem protocol</a>.</p>
+<p>Exit 2 covers refusals, busy/uncertain outcomes and unacknowledged calls. <code class="docutils literal notranslate"><span class="pre">UNKNOWN</span></code>
+status does not mean completion, and cancellation acknowledgement does not prove
+termination. Once a job that arrived through the exchange and every job of its
+tree have succeeded, failed or been cancelled, a manager returns the whole tree
+to <code class="docutils literal notranslate"><span class="pre">outbox/CLIENT_JOB_KEY</span></code> in the exchange, where <code class="docutils literal notranslate"><span class="pre">CLIENT_JOB_KEY</span></code> is your own
+job key, <code class="docutils literal notranslate"><span class="pre">&lt;tag&gt;--&lt;client</span> <span class="pre">job</span> <span class="pre">UUID&gt;</span></code>, the name the bundle had in <code class="docutils literal notranslate"><span class="pre">inbox/</span></code>. Fetch
+it (copied, verified, and the whole entry removed):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk job adopt --move /mnt/cluster/exchange/outbox/CLIENT_JOB_KEY</span>
+</pre></div>
+</div>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--move</span></code> the copy in the outbox stays, and the next return of that job
+waits until it is gone.</p>
+<p>A bundle a manager refuses appears in <code class="docutils literal notranslate"><span class="pre">outbox/rejected/&lt;unique&gt;/</span></code>, as the
+bundle and a <code class="docutils literal notranslate"><span class="pre">reason.json</span></code> holding the reason (eject errors go to the manager
+log). To resume a
+failed job, adopt it, fix it and eject it to the inbox again.</p>
+<p>The broker also follows each manager’s Slurm job. <code class="docutils literal notranslate"><span class="pre">managers.json</span></code> shows its
+state, exit code and times. When a manager ends, its Slurm output is published
+as <code class="docutils literal notranslate"><span class="pre">launchers/&lt;handle&gt;.log</span></code> (<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">manager</span> <span class="pre">log</span> <span class="pre">REMOTE</span> <span class="pre">--handle</span> <span class="pre">HANDLE</span></code>). If no manager can run your jobs, take a waiting bundle back with
+<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">remote</span> <span class="pre">take-back</span> <span class="pre">REMOTE</span> <span class="pre">NAME</span> <span class="pre">[DESTINATION]</span></code>: a client-only
+rename to a dot name, copy out and remove. If the name is gone, a manager took
+it; cancel the job instead.</p>
+<p>The daemon keeps its history for the workspace’s
+<code class="docutils literal notranslate"><span class="pre">retention.daemon_history_days</span></code> (30 days by default; <code class="docutils literal notranslate"><span class="pre">&quot;keep&quot;</span></code> keeps it all):
+after that long, a settled request leaves its ledger and an ended manager whose
+log was published leaves <code class="docutils literal notranslate"><span class="pre">managers.json</span></code>, freeing their place in the
+<code class="docutils literal notranslate"><span class="pre">max_submissions</span></code> and record quotas, which bound the kept history rather than
+lifetime totals. A start answered <code class="docutils literal notranslate"><span class="pre">uncertain</span></code> without a Slurm job ID stays, and
+no request is retired before its signed lifetime plus the clock skew has passed.
+The daemon reads the setting when it starts, so restart it after changing it
+with <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">workspace</span> <span class="pre">set</span> <span class="pre">-w</span> <span class="pre">WORKSPACE</span> <span class="pre">policy.retention.daemon_history_days=14</span></code>.</p>
+</section>
+<section id="change-the-configuration">
+<span id="5-change-the-configuration"></span><h2>5. Change the configuration<a class="headerlink" href="#change-the-configuration" title="Link to this heading">¶</a></h2>
+<p>On the destination, edit a launcher with <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">launcher</span> <span class="pre">set</span></code>,
+or the daemon configuration (launchers, authorized keys, Slurm clients,
+<code class="docutils literal notranslate"><span class="pre">force</span></code> for resources above the sanity limits) with
+<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">daemon</span> <span class="pre">set</span></code>, then reload it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">httk daemon set /srv/httk/example/workspace \</span>
+<span class="go">  --add launchers=large \</span>
+<span class="go">  --add authorized_keys=ed25519:ANOTHER_CLIENT_PUBLIC_KEY</span>
+<span class="go">httk daemon reload /srv/httk/example/workspace</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">daemon</span> <span class="pre">set</span></code> validates the result before saving it. Every <code class="docutils literal notranslate"><span class="pre">reload</span></code>, <code class="docutils literal notranslate"><span class="pre">check</span></code> and
+<code class="docutils literal notranslate"><span class="pre">run</span></code> reads the listed launchers and the configuration again, and when they
+changed, activates them and rewrites <code class="docutils literal notranslate"><span class="pre">daemon.json</span></code>. A running daemon notices the
+new activation at its next poll and stops, and <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">daemon</span> <span class="pre">run</span></code> starts
+it again on the new configuration, so queued and running managers are never
+lost. Any number of daemon instances may run. Restarting <code class="docutils literal notranslate"><span class="pre">run</span></code> applies an
+<em>httk</em> upgrade. The workspace and cluster are
+fixed; changing them needs a new enrollment (an enrollment whose ledger has an
+earlier format, the SQLite ledger or ledger format 1, must be initialized
+again). Queued and running managers retain their original snapshot;
+new requests must match the current catalog. Clients read the catalog live from
+<code class="docutils literal notranslate"><span class="pre">daemon.json</span></code>, so they need no reconfiguration. Preserve the ledger, response
+key and old snapshots. Removing a client key also prevents that key from
+replaying recorded responses.</p>
+</section>
+<section id="parallel-launches">
+<h2>Parallel launches<a class="headerlink" href="#parallel-launches" title="Link to this heading">¶</a></h2>
+<p>Code commands name only the program, for example <code class="docutils literal notranslate"><span class="pre">vasp.command</span> <span class="pre">=</span> <span class="pre">&quot;vasp_std&quot;</span></code>.
+The parallel start comes from the attempt’s launch prefix,
+<code class="docutils literal notranslate"><span class="pre">HTTK_WORKFLOW_LAUNCH</span></code>, rendered from the launcher’s <code class="docutils literal notranslate"><span class="pre">manager.launch_template</span></code>
+or the built-in Slurm prefix. The code run helpers prepend it for you.</p>
+<p>Inside a confined attempt the sandbox has no scheduler access, so the prefix is
+a launch client: it asks the trusted manager to start the launch, and the
+ranks of the launch on each node run in one shared sandbox, which can write
+only the job directory. Used by hand, it works like any prefix:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span>HTTK_WORKFLOW_LAUNCH<span class="w"> </span>./program<span class="w"> </span>input.dat
+</pre></div>
+</div>
+<p>Ranks use the host network. The ranks of one launch on one node share a
+private <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code>, process IDs and System V shared memory, so OpenMP runtimes
+and codes such as VASP that use System V shared memory work; other launches and
+jobs cannot see them. The per-launch directory lives below <code class="docutils literal notranslate"><span class="pre">confine.shm_root</span></code> (default <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code>),
+which must be a node-local tmpfs: managers check this before they claim jobs
+and refuse a launch on any other filesystem.
+MPI tuning variables set in the attempt do not reach the ranks; the operator
+sets them as <code class="docutils literal notranslate"><span class="pre">confine.environment.NAME</span></code>. Each launch style (the built-in <code class="docutils literal notranslate"><span class="pre">srun</span></code>
+prefix with the site’s default MPI plugin, <code class="docutils literal notranslate"><span class="pre">srun</span> <span class="pre">--mpi=pmi2</span></code> for Intel MPI via <code class="docutils literal notranslate"><span class="pre">manager.launch_mpi=pmi2</span></code>, Open MPI <code class="docutils literal notranslate"><span class="pre">mpirun</span></code>, <code class="docutils literal notranslate"><span class="pre">mpprun</span></code>, Intel MPI hydra) needs its own site
+acceptance: real multi-node communication, shared memory, filesystem and
+process isolation, dynamic spawn, nested scheduler access, and cancellation and
+cleanup. A generic <code class="docutils literal notranslate"><span class="pre">MPI_ERR_SPAWN</span></code> alone does not establish a containment
+boundary. The
+<a class="reference external" href="https://docs.httk.org/httk-workflow/dev/main/details/workspace_daemon.html#parallel-launches">parallel launches reference</a>
+describes the rank sandboxes and includes the site probe; local tests do not
+establish security on every cluster.</p>
+<p>If a manager disappears, its jobs are recovered only once the death proof
+shows that the manager and every launch it recorded have ended: for Slurm, the
+scheduler confirms that the old allocation has ended. <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">workspace</span> <span class="pre">owners</span></code>
+and <code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">job</span> <span class="pre">why</span> <span class="pre">JOB</span></code> show the owner’s liveness. There is no time-based
+takeover. A multi-node launch technology other than Slurm must provide an
+allocation probe that can answer whether an allocation has ended (see the
+<a class="reference external" href="https://docs.httk.org/httk-workflow/dev/main/details/launcher_authoring.html#has-the-allocation-ended">launcher authoring guide</a>).
+Without one, such jobs wait until the operator has made sure the old manager
+and its launches are gone and declares it with
+<code class="docutils literal notranslate"><span class="pre">httk</span> <span class="pre">workspace</span> <span class="pre">attest-dead</span> <span class="pre">OWNER</span> <span class="pre">--force</span> <span class="pre">--reason</span> <span class="pre">TEXT</span></code> (<code class="docutils literal notranslate"><span class="pre">--force</span></code> because no
+probe can decide; an owner proven alive is always refused). Attesting an owner
+that is still running can run work twice. The rules are in the
+<a class="reference external" href="https://docs.httk.org/httk-workflow/dev/main/details/workflow_filesystem_api.html#launch-end-evidence">filesystem protocol</a>.</p>
+<p>Intel MPI binaries run with <code class="docutils literal notranslate"><span class="pre">manager.launch_mpi=pmi2</span></code> on the launcher.
+The rank helper then relays the PMI-1 traffic to Slurm and refuses
+<code class="docutils literal notranslate"><span class="pre">MPI_Comm_spawn</span></code>. Spawn blocking is the launcher setting
+<code class="docutils literal notranslate"><span class="pre">manager.confine.block_mpi_spawn</span></code> (default <code class="docutils literal notranslate"><span class="pre">on</span></code>); see
+<a class="reference external" href="https://docs.httk.org/httk-workflow/dev/main/details/workspace_daemon.html#pmi-2-launches-intel-mpi">PMI-2 launches</a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="reference/autoapi/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">API Reference</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="hpc.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">High-throughput on HPC systems</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, The httk₂ AUTHORS
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Run Slurm jobs through a mounted exchange</a><ul>
+<li><a class="reference internal" href="#what-runs-where">What runs where</a></li>
+<li><a class="reference internal" href="#find-your-client-public-key">1. Find your client public key</a></li>
+<li><a class="reference internal" href="#approve-a-launcher-on-the-destination">2. Approve a launcher on the destination</a></li>
+<li><a class="reference internal" href="#connect-the-client-and-send-jobs">3. Connect the client and send jobs</a></li>
+<li><a class="reference internal" href="#start-inspect-and-cancel-a-manager">4. Start, inspect and cancel a manager</a></li>
+<li><a class="reference internal" href="#change-the-configuration">5. Change the configuration</a></li>
+<li><a class="reference internal" href="#parallel-launches">Parallel launches</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=7ce8ba71"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script src="_static/selector.js?v=d8e9b3ce"></script>
+    <script>window.HTTK_DOCS_VERSIONING = {"channel":"release","version":"v2.1.5","versionPathDepth":1};</script>
+    </body>
+</html>
