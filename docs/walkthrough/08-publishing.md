@@ -24,11 +24,18 @@ example as a `systemd` unit behind Apache, use
 `httk serve --no-site STORE` (see
 [deploying a store as an OPTIMADE service](https://docs.httk.org/httk-serve/dev/main/optimade/deployment.html)).
 
-For a collected store, `httk serve STORE --data-path NAME=WORKSPACE` is the
-one-command way to browse and search it with provenance and file downloads: the
-site at `/`, OPTIMADE at `/optimade/`, registered files at `/data/`. Repeat
-`--data-path` per workspace, or give one directory holding the workspaces by
-name. See
+For a collected store, `httk serve STORE` is the one-command way to browse and
+search it with provenance and file downloads: the site at `/`, OPTIMADE at
+`/optimade/`, registered files at `/data/`. Run inside the workspace the store
+was collected from, or with `-w WORKSPACE`, it serves that workspace's files,
+and `--run JOB` prints the URL of a job's run:
+
+```console
+$ httk serve results.sqlite --run JOB
+```
+
+Files kept elsewhere are served with `--data-path NAME=DIR`, repeated per
+workspace, or one directory holding the workspaces by name. See
 the [combined server](https://docs.httk.org/httk-serve/dev/main/combined/index.html).
 
 A store-backed service also exposes two endpoint families beyond the

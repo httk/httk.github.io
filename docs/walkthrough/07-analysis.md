@@ -10,10 +10,11 @@ queries against the store using the search DSL and *httk-analyse*.
 A workflow package can declare curated postprocess scripts in its
 `httk_workflow.toml` under `[workflow.postprocess.<NAME>]` tables. Each names a
 provider-owned executable that runs once per selected collected job. You invoke
-one by its declared name:
+one by its declared name, on every succeeded job or on the jobs you name by tag,
+key or UUID, and it prints the files each run wrote:
 
 ```console
-$ httk postprocess -w WORKSPACE relaxation-report
+$ httk postprocess relaxation-report JOB
 ```
 
 For example, a relaxation package might declare:
@@ -26,18 +27,17 @@ outputs = ["relaxation_report.json", "relaxation_report.txt"]
 ```
 
 To store the results, declare the files the script writes with `outputs` (for
-example `outputs = ["report.json", "figures/*.png"]`) in its manifest table,
-then collect them as provenance runs after collecting the jobs:
+example `outputs = ["report.json", "figures/*.png"]`) in its manifest table.
+One command then collects the jobs, runs the script where the store lacks its
+output, and stores the files as provenance runs:
 
 ```console
-$ httk collect WORKSPACE --into results.sqlite --id-base mydb
-$ httk postprocess -w WORKSPACE relaxation-report
 $ httk collect WORKSPACE --postprocess relaxation-report --into results.sqlite --id-base mydb
 ```
 
 Each job gets one postprocess run linked to the job's run, with the files as
-its outputs; `httk serve --no-site results.sqlite` serves the runs and
-files. Without `--into` the last command previews.
+its outputs; `httk serve results.sqlite --run JOB` serves the store and
+prints where that job's run is (see {doc}`08-publishing`).
 
 ```{admonition} In httk v1
 :class: note
