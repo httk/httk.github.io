@@ -93,15 +93,17 @@ fingerprint: sha256:1153e1fc042cc6f1d197e8ee5e17ee7163512aeb8bd3aa366bb846b6c448
 The export ZIP contains ordinary project files, `httk_project/project.json`, the
 project public key, `export/manifest.json`, and `export/signature`. The manifest
 lists every included file and its SHA-256 plus the deterministic tree digest;
-the signature is Ed25519 and carries the public key used for verification.
+the signature is made with the project key (Ed25519 in this transcript) and
+carries the public key used for verification.
 
-Private keys never leave the machine. The known identity file
-`httk_project/keys/project.seed` is excluded, VCS directories are excluded,
+Private keys never leave the machine. Every project seed
+(`httk_project/keys/*.seed`, including the `project~<fpr16>.seed` that
+`httk project rekey` adds) is excluded, VCS directories are excluded,
 and the defense-in-depth guard aborts if a staged path looks like private-key
 material (`*.key`, `*.priv`, or `*.seed`), including imported-v1
 `ht.project/keys/*.priv` paths. It also compares staged file content with the
-known project seed and imported-v1 private files, catching exact and
-re-encoded copies under innocent names. Arbitrarily transformed or truncated
+project's seeds, the operator's identity keys and imported-v1 private files,
+catching exact and re-encoded copies under innocent names. Arbitrarily transformed or truncated
 secrets are out of scope; path and pattern exclusion is the primary
 protection. The public key is safe to redistribute and lets a recipient verify
 the signer and fingerprint without receiving signing authority. Verification

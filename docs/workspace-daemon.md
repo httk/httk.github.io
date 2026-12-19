@@ -61,9 +61,10 @@ public key:
 httk identity key
 ```
 
-Give the destination operator the **complete `ed25519:...` string**, including
-the prefix. If the command instead reports that no identity or signing key is
-configured, finish identity setup before continuing. Run these commands with the same user and `HTTK_CONFIG_HOME`
+Give the destination operator the **complete `ALGORITHM:...` string** (such as
+`mldsa87-ed448-shake256:...` or `ed25519:...`), including the prefix. If the
+command instead reports that no identity or signing key is configured, finish
+identity setup before continuing. Run these commands with the same user and `HTTK_CONFIG_HOME`
 as the client commands below. Never copy your client private key into the
 workspace or exchange.
 
@@ -76,6 +77,12 @@ There are three separate credentials:
   channel.
 - Slurm uses the site's authentication, for example MUNGE. Httk signatures
   authorize mailbox requests; they do not replace Slurm authentication.
+
+When you later give your identity a new key with `httk identity rekey`, you
+need not hand it over again: while the daemon's `key_rotation` setting is on
+(the default), the client moves the daemon's authorization from your old key
+to the new one before its next signed request. See
+[key rotation](https://docs.httk.org/httk-workflow/dev/main/details/workspace_daemon.html#key-rotation).
 
 ## 2. Approve a launcher on the destination
 
