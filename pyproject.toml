@@ -48,7 +48,7 @@ docs = [
   # httk-analyse[default] -> [highs]
   "highspy>=1.15.1,<2",
   # httk-core[default]
-  "cryptography>=42",
+  "cryptography>=48",
   # httk-atomistic[default]
   "spglib>=2.0",
   # httk-atomistic integrations.ase runtime
