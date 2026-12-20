@@ -78,11 +78,16 @@ There are three separate credentials:
 - Slurm uses the site's authentication, for example MUNGE. Httk signatures
   authorize mailbox requests; they do not replace Slurm authentication.
 
-When you later give your identity a new key with `httk identity rekey`, you
-need not hand it over again: while the daemon's `key_rotation` setting is on
-(the default), the client moves the daemon's authorization from your old key
-to the new one before its next signed request. See
-[key rotation](https://docs.httk.org/httk-workflow/dev/main/details/workspace_daemon.html#key-rotation).
+The daemon accepts exactly the keys in its `authorized_keys`, and every job
+and manager stays owned by the exact key that submitted or started it.
+Changing your key later with `httk identity rekey` is a manual step: first make
+sure that no daemon-controlled job or manager is still owned by your old key,
+then rekey, and give the new public key to the operator of every workspace
+daemon you use, who lists it with `httk daemon set WORKSPACE --add
+authorized_keys=...` and `httk daemon reload WORKSPACE`. Until then the client
+refuses at once, asking you to have the new key authorized; it never signs
+with your old key by itself. See
+[changing a client key](https://docs.httk.org/httk-workflow/dev/main/details/workspace_daemon.html#changing-a-client-key).
 
 ## 2. Approve a launcher on the destination
 
