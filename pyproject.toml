@@ -30,7 +30,7 @@ docs = [
   # httk-serve runtime
   "starlette>=0.37",
   # httk-serve runtime
-  "uvicorn>=0.30",
+  "uvicorn>=0.50",
   # httk-serve runtime
   "jinja2>=3.1",
   # httk-serve runtime
