@@ -1,0 +1,8 @@
+| Module | Version | Documentation |
+| --- | --- | --- |
+| httk-analyse | dev:develop | [https://docs.httk.org/httk-analyse/dev/develop/](https://docs.httk.org/httk-analyse/dev/develop/) |
+| httk-atomistic | dev:develop | [https://docs.httk.org/httk-atomistic/dev/develop/](https://docs.httk.org/httk-atomistic/dev/develop/) |
+| httk-core | dev:develop | [https://docs.httk.org/httk-core/dev/develop/](https://docs.httk.org/httk-core/dev/develop/) |
+| httk-serve | dev:develop | [https://docs.httk.org/httk-serve/dev/develop/](https://docs.httk.org/httk-serve/dev/develop/) |
+| httk-store | dev:develop | [https://docs.httk.org/httk-store/dev/develop/](https://docs.httk.org/httk-store/dev/develop/) |
+| httk-workflow | dev:develop | [https://docs.httk.org/httk-workflow/dev/develop/](https://docs.httk.org/httk-workflow/dev/develop/) |
