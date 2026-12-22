@@ -203,6 +203,13 @@ nitpick_ignore = [
     # PyMongo publishes no usable intersphinx target for its client class; this
     # targeted ignore follows the sanctioned external-type precedent in httk-core.
     ("py:class", "pymongo.MongoClient"),
+    # Match httk-serve/docs/conf.py: Starlette's published inventory exposes neither
+    # the base response class nor the ASGI application type, which RequestBoundary
+    # takes and its error-format alias returns; AutoAPI renders the alias's Response
+    # by its bare name.
+    ("py:class", "starlette.responses.Response"),
+    ("py:class", "Response"),
+    ("py:class", "starlette.types.ASGIApp"),
     # The parallel bulk-ingest merge entry points (bulk_parallel.merge and
     # ParallelController) carry the module-private worker-manifest type in their
     # signatures; AutoAPI intentionally omits that implementation dataclass.
@@ -351,6 +358,9 @@ _PUBLIC_WORKFLOW_MODULES = frozenset(
         "httk.workflow.configuration",
         "httk.workflow.projects",
         "httk.workflow.git_workflows",
+        "httk.workflow.scheduling",
+        "httk.workflow.scheduling_algorithms",
+        "httk.workflow.serving",
         "httk.workflow.codes",
         "httk.workflow.compat",
         "httk.workflow.compat.cwl",
