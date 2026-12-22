@@ -211,6 +211,7 @@ def main() -> None:
                         "_httk_notes",
                         "_httk_tags",
                         "_httk_external_database_entries",
+                        "files",
                     ]
                 ), info["entry_types_by_format"]["json"]
                 assert "_httk_records~revs" in info["available_endpoints"]

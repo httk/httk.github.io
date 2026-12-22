@@ -146,7 +146,7 @@ Al/md: not collected by vasp.calculation.relax: molecular dynamics (IBRION = 0) 
 creating id ledger vasp.sqlite.ids.sqlite: entry ids for this store are now allocated through it and stay stable across rebuilds. Keep this file with the store (commit it alongside it) — deleting it re-mints every id.
 {"directory":"Fe/relax","format":"httk-workflow-collected",...,"stored":{"entries":["example-1-9","example-1-14","example.records-1-1"],"run":"example.runs-1-1"},"unfulfilled":[],"workflow":"vasp.calculation.relax"}
 ...
-{"collected":4,"degraded":1,"format":"httk-workflow-collect-summary","format_version":2,"revised":0,"skipped_unreadable":0,"storage_errors":0,"unclaimed":1,"unfulfilled_roles":2}
+{"collected":4,"degraded":1,"format":"httk-workflow-collect-summary","format_version":2,"identical":0,"revised":0,"skipped_unreadable":0,"storage_errors":0,"unclaimed":1,"unfulfilled_roles":2}
 ```
 
 The command prints one JSON line per claimed calculation, named by its
@@ -246,7 +246,8 @@ The first request lists the entry types `structures`, `_httk_records` and
 `_httk_runs`, and the endpoints for their revisions and alternatives, together
 with `references`, `_httk_notes`, `_httk_tags` and
 `_httk_external_database_entries`, the targets of the standard curation links
-every entry can carry. The
+every entry can carry, and `files`, which a new collect store declares up front
+for postprocess output files (empty here). The
 second describes the records. They serve the values of *httk₂*'s curated
 record types: here `_httk_total_energy`, under the definition
 `https://schemas.httk.org/defs/v0.1/properties/core/total_energy`, with unit
@@ -285,7 +286,7 @@ can keep running:
 ```console
 $ httk collect calculations --into vasp.sqlite --id-base example
 ...
-{"collected":4,"degraded":1,"format":"httk-workflow-collect-summary","format_version":2,"revised":1,"skipped_unreadable":0,"storage_errors":0,"unclaimed":1,"unfulfilled_roles":2}
+{"collected":4,"degraded":1,"format":"httk-workflow-collect-summary","format_version":2,"identical":0,"revised":1,"skipped_unreadable":0,"storage_errors":0,"unclaimed":1,"unfulfilled_roles":2}
 $ curl http://127.0.0.1:8080/v1/_httk_records/example.records-1-3/_httk_revs
 ```
 
@@ -364,7 +365,7 @@ with your collector:
 ```console
 $ httk collect calculations --into vasp.sqlite --id-base example --collector ./my-vasp-relax
 ...
-{"collected":4,"degraded":1,"format":"httk-workflow-collect-summary","format_version":2,"revised":1,"skipped_unreadable":0,"storage_errors":0,"unclaimed":1,"unfulfilled_roles":5}
+{"collected":4,"degraded":1,"format":"httk-workflow-collect-summary","format_version":2,"identical":0,"revised":1,"skipped_unreadable":0,"storage_errors":0,"unclaimed":1,"unfulfilled_roles":5}
 ```
 
 Your collector has the same name as the shipped one, so it replaces it for
