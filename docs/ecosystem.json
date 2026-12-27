@@ -1,12 +1,12 @@
 {
   "modules": {
     "httk-analyse": {
-      "commit": "6118cbe28fb863c19b5fe2448f33c71fb385d324",
+      "commit": "1f366dc5526d17ce5dfbe0d3f8301004ecf2f76c",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     },
     "httk-atomistic": {
-      "commit": "c35f26932326173e417a3570ef73357aeb2806de",
+      "commit": "034fa11a3cf205ecea558af22163eaa1f25a6b01",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     },
@@ -16,17 +16,17 @@
       "version": "v2.1.7"
     },
     "httk-serve": {
-      "commit": "032cb6c9a8e5388bcf63ebb71df28840e788be4b",
+      "commit": "9cf874084444fdda9d8a8f2776d1d48b2ef884fb",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     },
     "httk-store": {
-      "commit": "1efe12cf4ee8b541acab46342d6aa0635b1498e5",
+      "commit": "d0aa332405b0263b5ca81610714fa5d74a910db3",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     },
     "httk-workflow": {
-      "commit": "61d0af85568b14f982e9f8f5714f0756e1681820",
+      "commit": "545e056ab2b8365323875bf0c79beb08e0e07ce6",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     }
