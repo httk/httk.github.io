@@ -1,7 +1,7 @@
 {
   "modules": {
     "httk-analyse": {
-      "commit": "1f366dc5526d17ce5dfbe0d3f8301004ecf2f76c",
+      "commit": "33ddcdd061e22f2bf22273685c0526eec1c0783a",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     },
@@ -16,7 +16,7 @@
       "version": "v2.1.7"
     },
     "httk-serve": {
-      "commit": "9cf874084444fdda9d8a8f2776d1d48b2ef884fb",
+      "commit": "efb17df6d785d78557428ae12a3939ecf682b510",
       "distribution_version": "2.1.7",
       "version": "v2.1.7"
     },
